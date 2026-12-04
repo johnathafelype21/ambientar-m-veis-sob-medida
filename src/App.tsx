@@ -288,7 +288,7 @@ function App() {
             <div className="hero-copy" data-reveal>
               <Eyebrow>Marcenaria sob medida · Goiânia e região</Eyebrow>
               <h1 id="hero-title">
-                Móveis planejados que transformam <em>a sua casa.</em>
+                Móveis planejados sob medida que transformam <em>a sua casa em Goiânia.</em>
               </h1>
               <p className="hero-description">
                 Design sofisticado, aproveitamento inteligente de espaço e
@@ -608,9 +608,11 @@ function App() {
                   <div
                     className="faq-answer"
                     id={`faq-answer-${index}`}
-                    hidden={openFaq !== index}
+                    aria-hidden={openFaq !== index}
                   >
-                    <p>{item.answer}</p>
+                    <div className="faq-answer-inner">
+                      <p>{item.answer}</p>
+                    </div>
                   </div>
                 </div>
               ))}
