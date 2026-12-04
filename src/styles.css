@@ -39,7 +39,7 @@ img { display: block; max-width: 100%; }
 .brand-mark { width: 43px; height: 43px; flex: 0 0 auto; }
 .brand-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .brand-copy strong { font-family: var(--serif); font-size: 31px; font-weight: 600; line-height: .83; letter-spacing: -.035em; }
-.brand-copy small { font-size: 9px; font-weight: 700; letter-spacing: .16em; line-height: 1.2; }
+.brand-copy small { font-size: 10px; font-weight: 700; letter-spacing: .16em; line-height: 1.2; }
 .main-nav { display: flex; align-items: center; gap: clamp(19px, 2.6vw, 35px); }
 .main-nav > a:not(.button) { padding: 12px 0; color: inherit; font-size: 14px; font-weight: 600; transition: opacity .18s ease; }
 .main-nav > a:not(.button):hover { opacity: .68; }
@@ -117,8 +117,8 @@ img { display: block; max-width: 100%; }
 .service-title { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
 .service-title h3 { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 600; line-height: 1.05; }
 .service-title svg { flex: 0 0 auto; color: var(--wood); }
-.service-copy p { margin: 11px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-.image-note { margin: 19px 0 0; color: #696f66; font-size: 12px; line-height: 1.6; }
+.service-copy p { margin: 11px 0 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
+.image-note { margin: 19px 0 0; color: #696f66; font-size: 13px; line-height: 1.6; }
 
 .materials-section { position: relative; min-height: 555px; display: flex; align-items: center; overflow: hidden; color: #fff; background: var(--olive-dark); }
 .materials-image, .materials-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -307,7 +307,7 @@ img { display: block; max-width: 100%; }
   .header-inner { height: 66px; }
   .brand-mark { width: 36px; height: 36px; }
   .brand-copy strong { font-size: 27px; }
-  .brand-copy small { font-size: 8px; }
+  .brand-copy small { font-size: 9px; }
   .main-nav { inset: 66px 0 0; }
   .hero { min-height: 760px; min-height: 100svh; }
   .hero-inner { padding-top: 90px; padding-bottom: 112px; }
@@ -315,25 +315,25 @@ img { display: block; max-width: 100%; }
   .hero-copy > p:not(.eyebrow) { max-width: 360px; font-size: 15px; line-height: 1.7; }
   .hero-actions .button { width: 100%; padding-inline: 13px; font-size: 12px; }
   .hero-price { padding: 11px 14px; }
-  .hero-price > span { font-size: 9px; }
+  .hero-price > span { font-size: 10px; }
   .hero-price strong { font-size: 23px; }
   .hero-price small { font-size: 12px; }
-  .hero-bottom { gap: 7px; font-size: 8px; }
+  .hero-bottom { gap: 7px; font-size: 9px; }
   .hero-bottom i { width: 3px; height: 3px; }
   .section-pad { padding: 68px 0; }
   .concept-visual { padding-right: 27px; padding-bottom: 33px; }
   .concept-photo { height: 330px; }
   .concept-inset { width: 40%; height: 130px; padding: 6px; }
   .concept-caption { padding: 9px 12px; }
-  .concept-caption span { font-size: 8px; }
+  .concept-caption span { font-size: 9px; }
   .concept-caption strong { font-size: 18px; }
   .concept-copy h2, .section-heading h2, .faq-intro h2 { font-size: 52px; }
-  .eyebrow { margin-bottom: 15px; font-size: 10px; letter-spacing: .1em; }
+  .eyebrow { margin-bottom: 15px; font-size: 11px; letter-spacing: .1em; }
   .services-grid { grid-template-columns: 1fr; gap: 17px; }
   .service-image { aspect-ratio: 1.35 / 1; }
   .service-title h3 { font-size: 28px; }
   .service-copy p { font-size: 15px; }
-  .image-note { font-size: 11px; }
+  .image-note { font-size: 12px; }
   .materials-section { min-height: 450px; }
   .materials-overlay { background: linear-gradient(90deg, rgba(25,39,30,.88), rgba(25,39,30,.63)); }
   .materials-copy h2 { font-size: 68px; }
@@ -342,7 +342,7 @@ img { display: block; max-width: 100%; }
   .offer-copy h2 { font-size: 68px; }
   .offer-price > strong { font-size: 57px; }
   .offer-copy > .button { width: 100%; padding-inline: 10px; font-size: 12px; }
-  .offer-note { font-size: 11px; }
+  .offer-note { font-size: 12px; }
   .process-step h3 { font-size: 25px; }
   .faq-item button { gap: 10px; }
   .faq-item button > span:first-child { font-size: 22px; }
@@ -356,7 +356,7 @@ img { display: block; max-width: 100%; }
   .contact-row > div strong { font-size: 12px; }
   .footer-main { gap: 30px 14px; }
   .footer-column { gap: 11px; font-size: 12px; overflow-wrap: anywhere; }
-  .footer-column > span { font-size: 10px; }
+  .footer-column > span { font-size: 11px; }
   .footer-bottom { align-items: flex-start; flex-direction: column; gap: 10px; font-size: 11px; line-height: 1.5; }
 }
 @media (max-width: 360px) {
