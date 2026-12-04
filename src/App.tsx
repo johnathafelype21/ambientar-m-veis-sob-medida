@@ -200,7 +200,7 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const moveHeroLight = (event: PointerEvent<HTMLDivElement>) => {
+  const moveHeroLight = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType === "touch") return;
     const rect = event.currentTarget.getBoundingClientRect();
     event.currentTarget.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
