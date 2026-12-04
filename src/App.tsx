@@ -85,11 +85,18 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hero = document.querySelector<HTMLElement>(".hero");
+    const onScroll = () => {
+      setScrolled(window.scrollY > 32);
+      if (hero && !reducedMotion) {
+        const bounds = hero.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
+        hero.style.setProperty("--hero-parallax", `${(progress - 0.5) * 44}px`);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
     if (reducedMotion || !("IntersectionObserver" in window)) {
       revealItems.forEach((item) => item.classList.add("is-visible"));

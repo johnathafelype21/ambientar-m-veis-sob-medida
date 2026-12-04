@@ -47,7 +47,7 @@ img, video { display: block; max-width: 100%; }
 .menu-toggle { display: none; }
 .hero { position: relative; min-height: min(850px, 100svh); min-height: max(720px, 100svh); color: #fff; display: flex; align-items: center; overflow: hidden; background: #51483e; }
 .hero-media, .hero-shade { position: absolute; inset: 0; }
-.hero-media { overflow: hidden; }
+.hero-media { inset: -50px 0; overflow: hidden; transform: translate3d(0, var(--hero-parallax, 0px), 0); }
 .hero-poster, .hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
 .hero-poster { transform: scale(1.025); animation: hero-drift 18s ease-in-out infinite alternate; }
 .hero-video { z-index: 1; }
@@ -147,6 +147,8 @@ img, video { display: block; max-width: 100%; }
 .process-step { position: relative; padding-top: 0; }
 .process-number { display: block; margin-bottom: 27px; color: #8e755a; font-family: var(--serif); font-size: 25px; }
 .process-line { display: block; width: 100%; height: 1px; margin-bottom: 23px; background: #b8aa98; transform-origin: left; }
+.process-line::after { content: ""; display: block; width: 100%; height: 100%; background: #80664c; transform: scaleX(0); transform-origin: left; transition: transform .85s cubic-bezier(.2,.7,.2,1); }
+.process-step.is-visible .process-line::after { transform: scaleX(1); }
 .process-step h3 { margin: 0 0 12px; font-family: var(--serif); font-size: 25px; font-weight: 400; }
 .process-step p { max-width: 235px; margin: 0; color: #71695f; font-size: 10px; line-height: 1.85; }
 .faq-section { background: var(--paper); }
@@ -215,6 +217,7 @@ img, video { display: block; max-width: 100%; }
   .main-nav > a:not(.nav-cta)::after { display: none; }
   .nav-cta { justify-content: space-between; margin-top: 27px; min-height: 54px; border-color: var(--ink); font-size: 11px; }
   .hero { min-height: 790px; min-height: 100svh; }
+  .hero-media { inset: -35px 0; }
   .hero-poster, .hero-video { object-position: 58% center; }
   .hero-shade { background: linear-gradient(90deg, rgba(23,22,19,.68), rgba(29,27,23,.27)), linear-gradient(0deg, rgba(25,23,20,.42), transparent 40%); }
   .hero-content { padding-top: 60px; }
