@@ -64,6 +64,7 @@ function Presentation() {
     const element = frame.current;
     if (!element) return;
     const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
       element.contentWindow?.postMessage({ ambientarVisible: entry.isIntersecting }, window.location.origin);
     });
     observer.observe(element);
