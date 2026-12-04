@@ -14,9 +14,9 @@
   <path d="M850 0v630M930 0v630M1010 0v630M1090 0v630M1170 0v630" stroke="#e9dcc8" stroke-opacity=".19" stroke-width="2"/>
   <path d="M785 390h415M785 420h415M785 450h415" stroke="#e9dcc8" stroke-opacity=".14" stroke-width="2"/>
   <g transform="translate(94 126)" fill="none" stroke="#39483d" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M0 68V22L39 0l39 22v46" stroke-width="2.4"/>
-    <path d="M14 68V31l25-14 25 14v37" stroke-width="2.2"/>
-    <path d="M39 17v51M14 45h50M29 68V54h20v14" stroke-width="1.8"/>
+    <path d="M0 68V0h78v68H0Z" stroke-width="2.4"/>
+    <path d="M13 68V13h52v55" stroke-width="2.2"/>
+    <path d="M22 56l17-34 17 34M29 43h17" stroke-width="2.2"/>
   </g>
   <text x="94" y="270" fill="#39483d" font-family="Georgia,serif" font-size="82" letter-spacing="-2">ambientar</text>
   <text x="99" y="311" fill="#7b6048" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="5">MÓVEIS SOB MEDIDA</text>
