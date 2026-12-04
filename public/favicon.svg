@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#29382e"/>
   <g fill="none" stroke="#f5f0e6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M10 53V20L32 8l22 12v33" stroke-width="2.2"/>
-    <path d="M18 53V25l14-8 14 8v28" stroke-width="2"/>
-    <path d="M32 17v36M18 36h28" stroke-width="1.7"/>
-    <path d="M26 53v-10h12v10" stroke="#d8c4a7" stroke-width="1.7"/>
+    <path d="M12 52V12h40v40H12Z" stroke-width="2.2"/>
+    <path d="M19 52V19h26v33" stroke-width="2"/>
+    <path d="M24 43l8-16 8 16M27 36h10" stroke="#d8c4a7" stroke-width="2.1"/>
   </g>
 </svg>
