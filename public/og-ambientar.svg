@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f1eb"/><stop offset="1" stop-color="#ddd1c0"/></linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#92745a"/><stop offset="1" stop-color="#4b392a"/></linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="760" y="0" width="440" height="630" fill="url(#wood)"/>
+  <path d="M820 0v630M900 0v630M980 0v630M1060 0v630M1140 0v630" stroke="#d7c2a6" stroke-opacity=".25" stroke-width="2"/>
+  <path d="M760 425h440M760 455h440M760 485h440" stroke="#d7c2a6" stroke-opacity=".25" stroke-width="2"/>
+  <text x="90" y="155" fill="#7b5b43" font-family="Arial,sans-serif" font-size="19" letter-spacing="7">MÓVEIS SOB MEDIDA · GOIÂNIA</text>
+  <text x="84" y="300" fill="#2c2924" font-family="Georgia,serif" font-size="104">ambientar.</text>
+  <text x="90" y="385" fill="#4f463d" font-family="Georgia,serif" font-size="42">Sua casa. Do seu jeito.</text>
+  <path d="M90 445h120" stroke="#9b7c5c" stroke-width="2"/>
+  <text x="90" y="495" fill="#6e655b" font-family="Arial,sans-serif" font-size="22">Projetos personalizados · Fabricação sob medida</text>
+</svg>
