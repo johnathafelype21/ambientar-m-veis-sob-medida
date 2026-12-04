@@ -382,3 +382,10 @@ img { display: block; max-width: 100%; }
 @media (max-width: 900px) { #inicio { --presentation-header: 78px; } }
 @media (max-width: 700px) { #inicio { --presentation-header: 72px; } }
 @media (max-width: 520px) { #inicio { --presentation-header: 66px; } }
+
+.presentation { height: 580vh; height: 580svh; background: #19291f; }
+.presentation-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding-top: var(--presentation-header, 88px); display: flex; flex-direction: column; }
+.presentation-stage .presentation-frame { height: 0; flex: 1; min-height: 0; pointer-events: none; }
+.presentation-controls { display: flex; align-items: center; gap: clamp(8px, 2vw, 28px); padding: 8px 5vw; color: #fff6e8; background: #233429; font-size: clamp(.75rem, 1.4vw, .95rem); }
+.presentation-controls input { flex: 1; min-width: 24px; height: 28px; accent-color: #e4ba85; cursor: pointer; }
+.presentation-controls a { text-decoration: underline; text-underline-offset: 4px; }
