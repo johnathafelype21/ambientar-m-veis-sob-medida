@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Ambientar Móveis sob Medida | Móveis Planejados em Goiânia" },
       { name: "twitter:description", content: "Projetos personalizados de marcenaria em Goiânia e região. Orçamento gratuito via WhatsApp." },
-      { name: "theme-color", content: "#f8f7f4" },
+      { name: "theme-color", content: "#f5f2eb" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "preconnect", href: "https://images.unsplash.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" },
     ],
   }),
   shellComponent: RootShell,
