@@ -1,46 +1,41 @@
 # Ambientar Móveis Sob Medida
 
-Site institucional para a Ambientar Móveis Sob Medida, com foco em projetos personalizados de marcenaria em Goiânia – GO.
+Site institucional da Ambientar Móveis Sob Medida, em Goiânia – GO.
+
+## Runtime original do projeto
+
+Este projeto foi criado no Lovable com o template `tanstack_start_ts_current`. A execução depende de TanStack Start, React 19, Vite com `@lovable.dev/vite-tanstack-config`, arquivos de roteamento TanStack e lockfile Bun.
+
+**Não substituir por uma aplicação Vite SPA convencional.** O runtime TanStack Start é necessário para o preview do Lovable e para o SSR hospedado.
 
 ## Desenvolvimento
 
-- React 18 + TypeScript
-- Vite
-- CSS responsivo próprio, sem biblioteca de componentes
-- Ícones SVG inline
-- Animações de entrada com IntersectionObserver e fallback
-- Acessibilidade com navegação por teclado, foco visível e respeito a movimento reduzido
-
-## Comandos
-
 ```bash
-npm install
-npm run dev
-npm run build
-npm run preview
+bun install --frozen-lockfile
+bun run dev
 ```
 
-## Assets pendentes de produção
+## Build
 
-O hero já está preparado para receber os arquivos finais do Google Flow:
+```bash
+bun run build
+```
 
+## Vídeos do hero
+
+O hero está preparado para receber:
 - `public/videos/ambientar-hero.mp4` (desktop)
 - `public/videos/ambientar-hero-mobile.mp4` (mobile)
 
-Enquanto esses arquivos não forem adicionados, o hero apresenta a imagem de fallback configurada no próprio componente. Não há vídeo final anexado ao briefing.
+Até os vídeos finais serem adicionados, a imagem de fallback continua visível.
 
-## Conteúdo e imagens
-
-As imagens de ambientes são referências visuais ilustrativas hospedadas no Unsplash. Não são apresentadas como portfólio de projetos executados pela Ambientar. Substituir por fotografias próprias assim que o cliente disponibilizar material.
-
-## Dados confirmados pelo briefing
+## Dados confirmados
 
 - Empresa: Ambientar Móveis Sob Medida
-- Atuação: Goiânia – GO e região
-- WhatsApp/telefone: (62) 99459-6143
+- Região: Goiânia – GO e região
+- WhatsApp: (62) 99459-6143
 - E-mail: ambientararmariosecozinhas@gmail.com
 - Instagram: @marcenaria_especializada
 - Cozinhas a partir de R$ 9.990,00, em até 12x no cartão
-- Projeto personalizado, fabricação sob medida, entrega e montagem especializada
 
-Endereço, horário de atendimento, logomarca e fotografias próprias não foram fornecidos.
+As imagens atuais são referências visuais ilustrativas, não um portfólio de obras executadas pela empresa.
