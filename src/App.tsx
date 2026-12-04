@@ -22,7 +22,7 @@ import {
 const WHATSAPP_NUMBER = "5562994596143";
 const WHATSAPP_MESSAGE =
   "Olá! Vim pelo site da Ambientar Móveis sob Medida e gostaria de solicitar um orçamento gratuito. Quero conversar sobre meu projeto.";
-const WHATSAPP_URL = \`https://wa.me/\${WHATSAPP_NUMBER}?text=\${encodeURIComponent(WHATSAPP_MESSAGE)}\`;
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 const INSTAGRAM_URL = "https://www.instagram.com/marcenaria_especializada/";
 const EMAIL = "ambientararmariosecozinhas@gmail.com";
 const PHONE = "(62) 99459-6143";
@@ -117,7 +117,7 @@ function WhatsAppIcon({ size = 19 }: { size?: number }) {
 
 function Brand({ footer = false }: { footer?: boolean }) {
   return (
-    <a className={\`brand \${footer ? "brand--footer" : ""}\`} href="#inicio" aria-label="Ambientar — início">
+    <a className={`brand ${footer ? "brand--footer" : ""}`} href="#inicio" aria-label="Ambientar — início">
       <span className="brand-symbol">a<span>.</span></span>
       <span className="brand-copy"><strong>ambientar</strong><small>MÓVEIS SOB MEDIDA</small></span>
     </a>
@@ -125,7 +125,7 @@ function Brand({ footer = false }: { footer?: boolean }) {
 }
 
 function Eyebrow({ children, light = false }: { children: ReactNode; light?: boolean }) {
-  return <p className={\`eyebrow \${light ? "eyebrow--light" : ""}\`}><span />{children}</p>;
+  return <p className={`eyebrow ${light ? "eyebrow--light" : ""}`}><span />{children}</p>;
 }
 
 function handleTilt(event: PointerEvent<HTMLElement>) {
@@ -133,10 +133,10 @@ function handleTilt(event: PointerEvent<HTMLElement>) {
   const rect = event.currentTarget.getBoundingClientRect();
   const x = (event.clientX - rect.left) / rect.width - 0.5;
   const y = (event.clientY - rect.top) / rect.height - 0.5;
-  event.currentTarget.style.setProperty("--tilt-x", \`\${x * 5}deg\`);
-  event.currentTarget.style.setProperty("--tilt-y", \`\${y * -5}deg\`);
-  event.currentTarget.style.setProperty("--glow-x", \`\${(x + 0.5) * 100}%\`);
-  event.currentTarget.style.setProperty("--glow-y", \`\${(y + 0.5) * 100}%\`);
+  event.currentTarget.style.setProperty("--tilt-x", `${x * 5}deg`);
+  event.currentTarget.style.setProperty("--tilt-y", `${y * -5}deg`);
+  event.currentTarget.style.setProperty("--glow-x", `${(x + 0.5) * 100}%`);
+  event.currentTarget.style.setProperty("--glow-y", `${(y + 0.5) * 100}%`);
 }
 
 function resetTilt(event: PointerEvent<HTMLElement>) {
@@ -203,13 +203,13 @@ function App() {
   const moveHeroLight = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "touch") return;
     const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty("--pointer-x", \`\${event.clientX - rect.left}px\`);
-    event.currentTarget.style.setProperty("--pointer-y", \`\${event.clientY - rect.top}px\`);
+    event.currentTarget.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty("--pointer-y", `${event.clientY - rect.top}px`);
   };
 
   return (
     <>
-      <div className={\`intro-loader \${introVisible ? "" : "intro-loader--out"}\`} aria-hidden="true">
+      <div className={`intro-loader ${introVisible ? "" : "intro-loader--out"}`} aria-hidden="true">
         <div className="intro-loader-inner">
           <span className="intro-monogram">a<span>.</span></span>
           <span className="intro-name">AMBIENTAR</span>
@@ -221,13 +221,13 @@ function App() {
       <div className="scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-      <header className={\`site-header \${scrolled ? "site-header--scrolled" : ""} \${menuOpen ? "site-header--open" : ""}\`}>
+      <header className={`site-header ${scrolled ? "site-header--scrolled" : ""} ${menuOpen ? "site-header--open" : ""}`}>
         <div className="header-inner">
           <Brand />
           <button className="menu-toggle" type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}>
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
-          <nav id="main-navigation" className={\`main-nav \${menuOpen ? "main-nav--open" : ""}\`} aria-label="Navegação principal">
+          <nav id="main-navigation" className={`main-nav ${menuOpen ? "main-nav--open" : ""}`} aria-label="Navegação principal">
             <a href="#inicio" onClick={closeMenu}>Início</a>
             <a href="#ambientes" onClick={closeMenu}>Ambientes</a>
             <a href="#conceito" onClick={closeMenu}>Conceito</a>
@@ -322,7 +322,7 @@ function App() {
               {services.map((service) => {
                 const Icon = service.Icon;
                 return (
-                  <article className={\`service-card \${service.featured ? "service-card--featured" : ""}\`} key={service.number} data-reveal onPointerMove={handleTilt} onPointerLeave={resetTilt}>
+                  <article className={`service-card ${service.featured ? "service-card--featured" : ""}`} key={service.number} data-reveal onPointerMove={handleTilt} onPointerLeave={resetTilt}>
                     <a className="service-image" href={WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label={service.action}>
                       <img src={service.image} alt={service.alt} loading="lazy" />
                       <span className="service-image-number">{service.number}</span>
@@ -386,7 +386,7 @@ function App() {
                 return (
                   <article className="process-step" key={step.number} data-reveal>
                     <div className="process-top"><span>{step.number}</span><Icon size={23} strokeWidth={1.4} /></div>
-                    <div className="process-line"><i style={{ transitionDelay: \`\${index * 130}ms\` }} /></div>
+                    <div className="process-line"><i style={{ transitionDelay: `${index * 130}ms` }} /></div>
                     <h3>{step.title}</h3><p>{step.text}</p>
                   </article>
                 );
@@ -406,11 +406,11 @@ function App() {
             </div>
             <div className="faq-list" data-reveal>
               {faqs.map((item, index) => (
-                <div className={\`faq-item \${openFaq === index ? "faq-item--open" : ""}\`} key={item.question}>
-                  <h3><button type="button" aria-expanded={openFaq === index} aria-controls={\`faq-answer-\${index}\`} onClick={() => setOpenFaq(openFaq === index ? null : index)}>
+                <div className={`faq-item ${openFaq === index ? "faq-item--open" : ""}`} key={item.question}>
+                  <h3><button type="button" aria-expanded={openFaq === index} aria-controls={`faq-answer-${index}`} onClick={() => setOpenFaq(openFaq === index ? null : index)}>
                     <span>{item.question}</span><span className="faq-toggle"><Plus size={18} /></span>
                   </button></h3>
-                  <div className="faq-answer" id={\`faq-answer-\${index}\`} aria-hidden={openFaq !== index}><div><p>{item.answer}</p></div></div>
+                  <div className="faq-answer" id={`faq-answer-${index}`} aria-hidden={openFaq !== index}><div><p>{item.answer}</p></div></div>
                 </div>
               ))}
             </div>
@@ -430,7 +430,7 @@ function App() {
             <div className="contact-card" data-reveal>
               <span className="contact-card-kicker">FALE DIRETAMENTE COM A GENTE</span>
               <a className="contact-row" href={WHATSAPP_URL} target="_blank" rel="noreferrer"><span><WhatsAppIcon size={19} /></span><div><small>WhatsApp & telefone</small><strong>{PHONE}</strong></div><ArrowUpRight size={16} /></a>
-              <a className="contact-row" href={\`mailto:\${EMAIL}\`}><span><Mail size={18} /></span><div><small>E-mail</small><strong>{EMAIL}</strong></div><ArrowUpRight size={16} /></a>
+              <a className="contact-row" href={`mailto:${EMAIL}`}><span><Mail size={18} /></span><div><small>E-mail</small><strong>{EMAIL}</strong></div><ArrowUpRight size={16} /></a>
               <a className="contact-row" href={INSTAGRAM_URL} target="_blank" rel="noreferrer"><span><Instagram size={18} /></span><div><small>Instagram</small><strong>@marcenaria_especializada</strong></div><ArrowUpRight size={16} /></a>
               <div className="contact-location"><MapPin size={15} /> Goiânia – GO e região</div>
             </div>
@@ -442,7 +442,7 @@ function App() {
         <div className="page-shell footer-main">
           <div className="footer-brand-block"><Brand footer /><p>Móveis planejados sob medida, criados para valorizar seus espaços e acompanhar a sua maneira de viver.</p></div>
           <div className="footer-column"><span>Explore</span><a href="#inicio">Início</a><a href="#ambientes">Ambientes</a><a href="#conceito">Conceito</a><a href="#processo">Processo</a><a href="#faq">Dúvidas frequentes</a></div>
-          <div className="footer-column"><span>Contato</span><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">{PHONE}</a><a href={\`mailto:\${EMAIL}\`}>{EMAIL}</a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">@marcenaria_especializada <ArrowUpRight size={13} /></a><small>Goiânia – GO e região</small></div>
+          <div className="footer-column"><span>Contato</span><a href={WHATSAPP_URL} target="_blank" rel="noreferrer">{PHONE}</a><a href={`mailto:${EMAIL}`}>{EMAIL}</a><a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">@marcenaria_especializada <ArrowUpRight size={13} /></a><small>Goiânia – GO e região</small></div>
         </div>
         <div className="page-shell footer-bottom"><span>© {new Date().getFullYear()} Ambientar Móveis sob Medida. Todos os direitos reservados.</span><a href="#inicio">Voltar ao início ↑</a></div>
       </footer>
