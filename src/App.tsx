@@ -46,10 +46,7 @@ function WhatsAppIcon({ size = 19 }: { size?: number }) {
 function Brand({ footer = false }: { footer?: boolean }) {
   return <a className={"brand" + (footer ? " brand--footer" : "")} href="#inicio" aria-label="Ambientar — início">
     <svg className="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M8 40V8H40V40H8Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/>
-      <path d="M13 40V13H35V40" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round"/>
-      <path d="M17 33L24 19L31 33M20.5 27H27.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"/>
-    </svg>
+      <path fill="currentColor" d="M3 40 21 7h6L9 40Zm24-27 18 27h-8L24 19Zm-9 17 13-7 3 5-20 10Z"/></svg>
     <span className="brand-copy"><strong>ambientar</strong><small>MÓVEIS SOB MEDIDA</small></span>
   </a>;
 }
@@ -60,19 +57,42 @@ function Eyebrow({ children, light = false }: { children: ReactNode; light?: boo
 
 function Presentation() {
   const frame = useRef<HTMLIFrameElement>(null);
+  const section = useRef<HTMLElement>(null);
+  const meter = useRef<HTMLInputElement>(null);
+
+  function updateProgress() {
+    if (!section.current || !frame.current || !meter.current) return;
+    const bounds = section.current.getBoundingClientRect();
+    const distance = section.current.offsetHeight - section.current.lastElementChild!.clientHeight;
+    const progress = Math.min(1, Math.max(0, -bounds.top / Math.max(1, distance)));
+    meter.current.value = String(progress * 100);
+    frame.current.contentWindow?.postMessage({ ambientarProgress: progress }, location.origin);
+  }
+
   useEffect(() => {
-    const element = frame.current;
-    if (!element) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry) return;
-      element.contentWindow?.postMessage({ ambientarVisible: entry.isIntersecting }, window.location.origin);
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
   }, []);
-  return <section id="inicio" aria-label="Ambientar Móveis sob Medida" style={{ paddingTop: "var(--presentation-header, 88px)", background: "#111114" }}>
+
+  return <section ref={section} id="inicio" className="presentation" aria-label="Ambientar Móveis sob Medida">
     <h1 className="presentation-title">Ambientar Móveis sob Medida em Goiânia</h1>
-    <iframe ref={frame} className="presentation-frame" title="Apresentação animada da Ambientar" src="/apresentacao.html" />
+    <div className="presentation-stage">
+      <iframe ref={frame} onLoad={updateProgress} tabIndex={-1} className="presentation-frame" title="Apresentação animada da Ambientar" src="/apresentacao.html" />
+      <div className="presentation-controls">
+        <label htmlFor="presentation-position">Role para explorar ↓</label>
+        <input ref={meter} id="presentation-position" aria-label="Posição na apresentação" type="range" min="0" max="100" step="0.1" defaultValue="0" onChange={event => {
+          const element = section.current!;
+          const distance = element.offsetHeight - element.lastElementChild!.clientHeight;
+          window.scrollTo({ top: scrollY + element.getBoundingClientRect().top + distance * Number(event.target.value) / 100, behavior: "instant" });
+        }} />
+        <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Orçamento ↗</a>
+      </div>
+    </div>
   </section>;
 }
 
