@@ -376,3 +376,9 @@ img { display: block; max-width: 100%; }
 #lovable-badge {
   display: none !important;
 }
+
+.presentation-frame { display: block; width: 100%; height: calc(100vh - var(--presentation-header, 88px)); height: calc(100svh - var(--presentation-header, 88px)); border: 0; }
+.presentation-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 900px) { #inicio { --presentation-header: 78px; } }
+@media (max-width: 700px) { #inicio { --presentation-header: 72px; } }
+@media (max-width: 520px) { #inicio { --presentation-header: 66px; } }

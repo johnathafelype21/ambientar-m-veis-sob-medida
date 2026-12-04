@@ -1,5 +1,5 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { ArrowDown, ArrowUpRight, Bath, BedDouble, Check, DraftingCompass, Instagram, Mail, MapPin, Menu, MessageCircle, Plus, Ruler, Sofa, Truck, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowUpRight, Bath, BedDouble, Check, DraftingCompass, Instagram, Mail, MapPin, Menu, MessageCircle, Plus, Ruler, Sofa, Truck, X } from "lucide-react";
 
 const WHATSAPP_NUMBER = "5562994596143";
 const WHATSAPP_MESSAGE = "Olá! Vim pelo site da Ambientar Móveis sob Medida e gostaria de solicitar um orçamento gratuito para meu projeto.";
@@ -58,6 +58,23 @@ function Eyebrow({ children, light = false }: { children: ReactNode; light?: boo
   return <p className={"eyebrow" + (light ? " eyebrow--light" : "")}>{children}</p>;
 }
 
+function Presentation() {
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      element.contentWindow?.postMessage({ ambientarVisible: entry.isIntersecting }, window.location.origin);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+  return <section id="inicio" aria-label="Ambientar Móveis sob Medida" style={{ paddingTop: "var(--presentation-header, 88px)", background: "#111114" }}>
+    <h1 className="presentation-title">Ambientar Móveis sob Medida em Goiânia</h1>
+    <iframe ref={frame} className="presentation-frame" title="Apresentação animada da Ambientar" src="/apresentacao.html" />
+  </section>;
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -99,26 +116,7 @@ function App() {
     </header>
 
     <main id="conteudo">
-      <section className="hero" id="inicio" aria-labelledby="hero-title">
-        <img className="hero-image" src={photos.hero} alt="Cozinha contemporânea com armários planejados em madeira e luz natural" fetchPriority="high"/>
-        <div className="hero-overlay"/>
-        <div className="page-shell hero-inner">
-          <div className="hero-copy">
-            <Eyebrow light>Marcenaria sob medida · Goiânia e região</Eyebrow>
-            <h1 id="hero-title">O seu espaço.<br/><em>Do seu jeito.</em></h1>
-            <p>Móveis planejados que unem beleza, funcionalidade e cuidado em cada detalhe.</p>
-            <div className="hero-actions">
-              <a className="button button--sand" href={WHATSAPP_URL} target="_blank" rel="noreferrer"><WhatsAppIcon/> Solicitar orçamento gratuito <ArrowUpRight size={17}/></a>
-              <a className="hero-link" href="#ambientes">Conheça os ambientes <ArrowDown size={15}/></a>
-            </div>
-            <div className="hero-location"><MapPin size={15}/> Goiânia – GO e região</div>
-          </div>
-          <aside className="hero-price" aria-label="Preço inicial de cozinha planejada">
-            <span>COZINHA PLANEJADA</span><strong>A partir de R$ 9.990</strong><small>Em até 12x no cartão</small>
-          </aside>
-        </div>
-        <div className="hero-bottom"><span>Projeto personalizado</span><i/><span>Fabricação sob medida</span><i/><span>Entrega e montagem</span></div>
-      </section>
+      <Presentation/>
 
       <section className="concept-section section-pad" id="conceito">
         <div className="page-shell concept-grid">
