@@ -46,9 +46,9 @@ function WhatsAppIcon({ size = 19 }: { size?: number }) {
 function Brand({ footer = false }: { footer?: boolean }) {
   return <a className={"brand" + (footer ? " brand--footer" : "")} href="#inicio" aria-label="Ambientar — início">
     <svg className="brand-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
-      <path d="M7 41V15.5L24 6l17 9.5V41" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/>
-      <path d="M13 41V19l11-6.1L35 19v22" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/>
-      <path d="M24 13v28M13 29h22M19.5 41v-7h9v7" stroke="currentColor" strokeWidth="1.15"/>
+      <path d="M8 40V8H40V40H8Z" stroke="currentColor" strokeWidth="1.35" strokeLinejoin="round"/>
+      <path d="M13 40V13H35V40" stroke="currentColor" strokeWidth="1.25" strokeLinejoin="round"/>
+      <path d="M17 33L24 19L31 33M20.5 27H27.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
     <span className="brand-copy"><strong>ambientar</strong><small>MÓVEIS SOB MEDIDA</small></span>
   </a>;
