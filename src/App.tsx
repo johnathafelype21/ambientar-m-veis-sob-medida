@@ -6,7 +6,6 @@ import {
   Bath,
   BedDouble,
   Check,
-  ChevronDown,
   DraftingCompass,
   Instagram,
   Mail,
@@ -16,7 +15,6 @@ import {
   Plus,
   Ruler,
   Sofa,
-  Sparkles,
   Truck,
   X,
 } from "lucide-react";
