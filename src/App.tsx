@@ -182,8 +182,10 @@ function App() {
       setScrolled(window.scrollY > 30);
       const intro = document.querySelector<HTMLElement>(".presentation");
       const stage = intro?.querySelector<HTMLElement>(".presentation-stage");
-      const handoffPoint = intro && stage ? (intro.offsetHeight - stage.clientHeight) * .505 : window.innerHeight;
-      setBrandVisible(window.scrollY > handoffPoint);
+      const range = intro && stage ? Math.max(1, intro.offsetHeight - stage.clientHeight) : 1;
+      const progress = intro && stage ? Math.max(0, Math.min(1, -intro.getBoundingClientRect().top / range)) : 0;
+      // A marca do cabeçalho entra durante o mesmo movimento em que a logo central termina de subir e desaparecer.
+      setBrandVisible(progress >= .235);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
