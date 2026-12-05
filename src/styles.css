@@ -389,3 +389,45 @@ img { display: block; max-width: 100%; }
 .presentation-controls { display: flex; align-items: center; gap: clamp(8px, 2vw, 28px); padding: 8px 5vw; color: #fff6e8; background: #233429; font-size: clamp(.75rem, 1.4vw, .95rem); }
 .presentation-controls input { flex: 1; min-width: 24px; height: 28px; accent-color: #e4ba85; cursor: pointer; }
 .presentation-controls a { text-decoration: underline; text-underline-offset: 4px; }
+
+
+/* Abertura presa à viewport: o progresso do iframe vem somente do scroll da página. */
+.presentation {
+  position: relative;
+  height: 420vh;
+  height: 420svh;
+  background: #26382e;
+}
+.presentation-stage {
+  position: sticky;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  padding-top: 88px;
+  overflow: hidden;
+  background: #26382e;
+}
+.presentation-frame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 88px);
+  height: calc(100svh - 88px);
+  border: 0;
+  pointer-events: none;
+}
+.presentation-controls { display: none !important; }
+@media (max-width: 900px) {
+  .presentation-stage { padding-top: 78px; }
+  .presentation-frame { height: calc(100vh - 78px); height: calc(100svh - 78px); }
+}
+@media (max-width: 700px) {
+  .presentation-stage { padding-top: 72px; }
+  .presentation-frame { height: calc(100vh - 72px); height: calc(100svh - 72px); }
+  .presentation { height: 390svh; }
+}
+@media (max-width: 520px) {
+  .presentation-stage { padding-top: 66px; }
+  .presentation-frame { height: calc(100vh - 66px); height: calc(100svh - 66px); }
+}
