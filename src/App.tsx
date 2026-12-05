@@ -77,23 +77,23 @@ function Presentation() {
       const range = Math.max(1, section.offsetHeight - panel.clientHeight);
       const progress = clamp(-section.getBoundingClientRect().top / range);
 
-      const logoFocus = ease(progress / .32);
-      const logoOut = ease((progress - .28) / .17);
-      const revealIn = ease((progress - .35) / .22);
-      const galleryIn = ease((progress - .59) / .16);
-      const revealOut = ease((progress - .57) / .16);
+      const logoFocus = ease(progress / .38);
+      const logoOut = ease((progress - .32) / .18);
+      const revealIn = ease((progress - .43) / .25);
+      const galleryIn = ease((progress - .78) / .18);
+      const revealOut = ease((progress - .69) / .17);
 
-      panel.style.setProperty("--intro-logo-scale", String(1 + .12 * logoFocus));
-      panel.style.setProperty("--intro-logo-opacity", String(1 - logoOut));
+      panel.style.setProperty("--intro-logo-scale", String(1 + .10 * logoFocus - .52 * logoOut));
+      panel.style.setProperty("--intro-logo-opacity", String(1 - ease((progress - .40) / .10)));
       panel.style.setProperty("--intro-reveal-opacity", String(revealIn * (1 - revealOut)));
       panel.style.setProperty("--intro-reveal-scale", String(1.08 - .08 * revealIn));
-      panel.style.setProperty("--intro-copy-opacity", String(ease((progress - .42) / .16) * (1 - revealOut)));
+      panel.style.setProperty("--intro-copy-opacity", String(ease((progress - .51) / .18) * (1 - revealOut)));
       panel.style.setProperty("--intro-gallery-opacity", String(galleryIn));
-      panel.style.setProperty("--intro-light-opacity", String(progress > .29 && progress < .62 ? Math.sin(Math.PI * clamp((progress - .29) / .33)) * .85 : 0));
-      panel.style.setProperty("--intro-light-x", (clamp((progress - .29) / .33) * 180 - 90) + "%");
+      panel.style.setProperty("--intro-light-opacity", String(progress > .34 && progress < .62 ? Math.sin(Math.PI * clamp((progress - .34) / .28)) * .72 : 0));
+      panel.style.setProperty("--intro-light-x", (clamp((progress - .34) / .28) * 180 - 90) + "%");
 
       const maxTravel = Math.max(0, rail.scrollWidth - panel.clientWidth);
-      rail.style.transform = "translate3d(" + (-maxTravel * ease((progress - .61) / .39)) + "px,0,0)";
+      rail.style.transform = "translate3d(" + (-maxTravel * ease((progress - .79) / .21)) + "px,0,0)";
     };
 
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
@@ -120,7 +120,7 @@ function Presentation() {
           <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M3 40 21 7h6L9 40Zm24-27 18 27h-8L24 19Zm-9 17 13-7 3 5-20 10Z"/></svg>
           <span><strong>ambientar</strong><small>MÓVEIS SOB MEDIDA</small></span>
         </div>
-        <p>MARCENARIA PERSONALIZADA · GOIÂNIA E REGIÃO</p>
+        
       </div>
       <div className="presentation-reveal" ref={reveal}>
         <img src={photos.kitchen} alt="" fetchPriority="high"/>
@@ -152,10 +152,14 @@ function Presentation() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [brandVisible, setBrandVisible] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 30);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 30);
+      setBrandVisible(window.scrollY > window.innerHeight * .44);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -172,7 +176,7 @@ function App() {
 
   return <>
     <a className="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <header className={"site-header" + (scrolled ? " site-header--scrolled" : "") + (menuOpen ? " site-header--open" : "")}>
+    <header className={"site-header" + (scrolled ? " site-header--scrolled" : "") + (brandVisible ? " site-header--brand-visible" : "") + (menuOpen ? " site-header--open" : "")}>
       <div className="header-inner">
         <Brand />
         <button className="menu-toggle" type="button" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((open) => !open)}>
