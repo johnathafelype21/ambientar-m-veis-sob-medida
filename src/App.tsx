@@ -58,14 +58,12 @@ function Eyebrow({ children, light = false }: { children: ReactNode; light?: boo
 function Presentation() {
   const frame = useRef<HTMLIFrameElement>(null);
   const section = useRef<HTMLElement>(null);
-  const meter = useRef<HTMLInputElement>(null);
 
   function updateProgress() {
-    if (!section.current || !frame.current || !meter.current) return;
+    if (!section.current || !frame.current) return;
     const bounds = section.current.getBoundingClientRect();
     const distance = section.current.offsetHeight - section.current.lastElementChild!.clientHeight;
     const progress = Math.min(1, Math.max(0, -bounds.top / Math.max(1, distance)));
-    meter.current.value = String(progress * 100);
     frame.current.contentWindow?.postMessage({ ambientarProgress: progress }, location.origin);
   }
 
@@ -79,19 +77,9 @@ function Presentation() {
     };
   }, []);
 
-  return <section ref={section} id="inicio" className="presentation" aria-label="Ambientar Móveis sob Medida">
-    <h1 className="presentation-title">Ambientar Móveis sob Medida em Goiânia</h1>
+  return <section ref={section} id="inicio" className="presentation" aria-label="Abertura da Ambientar Móveis sob Medida">
     <div className="presentation-stage">
-      <iframe ref={frame} onLoad={updateProgress} tabIndex={-1} className="presentation-frame" title="Apresentação animada da Ambientar" src="/apresentacao.html" />
-      <div className="presentation-controls">
-        <label htmlFor="presentation-position">Role para explorar ↓</label>
-        <input ref={meter} id="presentation-position" aria-label="Posição na apresentação" type="range" min="0" max="100" step="0.1" defaultValue="0" onChange={event => {
-          const element = section.current!;
-          const distance = element.offsetHeight - element.lastElementChild!.clientHeight;
-          window.scrollTo({ top: scrollY + element.getBoundingClientRect().top + distance * Number(event.target.value) / 100, behavior: "instant" });
-        }} />
-        <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Orçamento ↗</a>
-      </div>
+      <iframe ref={frame} onLoad={updateProgress} tabIndex={-1} className="presentation-frame" title="Abertura visual da Ambientar Móveis sob Medida" src="/apresentacao.html" />
     </div>
   </section>;
 }
