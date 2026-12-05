@@ -77,23 +77,23 @@ function Presentation() {
       const range = Math.max(1, section.offsetHeight - panel.clientHeight);
       const progress = clamp(-section.getBoundingClientRect().top / range);
 
-      const logoFocus = ease(progress / .24);
-      const logoOut = ease((progress - .20) / .13);
-      const revealIn = ease((progress - .29) / .18);
-      const galleryIn = ease((progress - .48) / .16);
-      const revealOut = ease((progress - .47) / .13);
+      const logoFocus = ease(progress / .32);
+      const logoOut = ease((progress - .28) / .17);
+      const revealIn = ease((progress - .35) / .22);
+      const galleryIn = ease((progress - .59) / .16);
+      const revealOut = ease((progress - .57) / .16);
 
       panel.style.setProperty("--intro-logo-scale", String(1 + .12 * logoFocus));
       panel.style.setProperty("--intro-logo-opacity", String(1 - logoOut));
       panel.style.setProperty("--intro-reveal-opacity", String(revealIn * (1 - revealOut)));
       panel.style.setProperty("--intro-reveal-scale", String(1.08 - .08 * revealIn));
-      panel.style.setProperty("--intro-copy-opacity", String(ease((progress - .37) / .12) * (1 - revealOut)));
+      panel.style.setProperty("--intro-copy-opacity", String(ease((progress - .42) / .16) * (1 - revealOut)));
       panel.style.setProperty("--intro-gallery-opacity", String(galleryIn));
-      panel.style.setProperty("--intro-light-opacity", String(progress > .19 && progress < .51 ? Math.sin(Math.PI * clamp((progress - .19) / .32)) * .85 : 0));
-      panel.style.setProperty("--intro-light-x", (clamp((progress - .19) / .32) * 180 - 90) + "%");
+      panel.style.setProperty("--intro-light-opacity", String(progress > .29 && progress < .62 ? Math.sin(Math.PI * clamp((progress - .29) / .33)) * .85 : 0));
+      panel.style.setProperty("--intro-light-x", (clamp((progress - .29) / .33) * 180 - 90) + "%");
 
       const maxTravel = Math.max(0, rail.scrollWidth - panel.clientWidth);
-      rail.style.transform = "translate3d(" + (-maxTravel * ease((progress - .51) / .49)) + "px,0,0)";
+      rail.style.transform = "translate3d(" + (-maxTravel * ease((progress - .61) / .39)) + "px,0,0)";
     };
 
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
