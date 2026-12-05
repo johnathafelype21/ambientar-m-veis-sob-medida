@@ -706,14 +706,14 @@ img { display: block; max-width: 100%; }
 }
 
 
-/* Ritmo de leitura: muito mais percurso de scroll por cena, com transições graduais. */
+/* Ritmo equilibrado: introdução mais objetiva e galeria com mais tempo de leitura. */
 .presentation {
-  height: 1400vh !important;
-  height: 1400svh !important;
+  height: 760vh !important;
+  height: 760svh !important;
 }
 @media (max-width: 700px) {
   .presentation {
-    height: 1200vh !important;
-    height: 1200svh !important;
+    height: 760vh !important;
+    height: 760svh !important;
   }
 }
