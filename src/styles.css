@@ -638,7 +638,7 @@ img { display: block; max-width: 100%; }
   .presentation-stage { top: 78px; height: calc(100vh - 78px); height: calc(100svh - 78px); }
 }
 @media (max-width: 700px) {
-  .presentation { height: 550svh; }
+  .presentation { height: 780svh; }
   .presentation-stage { top: 72px; height: calc(100vh - 72px); height: calc(100svh - 72px); }
   .presentation-lockup { flex-direction: column; gap: 12px; }
   .presentation-lockup > svg { width: clamp(80px,23vw,112px); }
@@ -661,4 +661,46 @@ img { display: block; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .presentation-light { filter: none; }
+}
+
+
+/* Refinamento da assinatura e da entrada da marca no cabeçalho. */
+.presentation-lockup > span {
+  align-items: center;
+  width: max-content;
+}
+.presentation-lockup strong {
+  display: block;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+}
+.presentation-lockup small {
+  display: block;
+  width: 100%;
+  text-align: center;
+  white-space: nowrap;
+}
+.presentation-logo {
+  gap: 0;
+  transform: translate3d(0, calc(-1.5vh - 34vh * var(--intro-logo-flight, 0)), 0)
+    scale(var(--intro-logo-scale));
+}
+.site-header .brand {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0,-8px,0);
+  transition: opacity .5s ease, transform .65s cubic-bezier(.22,.8,.2,1), visibility .5s;
+}
+.site-header--brand-visible .brand {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0,0,0);
+}
+@media (max-width: 700px) {
+  .presentation-lockup > span { align-items: center; }
+  .presentation-lockup small { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header .brand { transition: none; }
 }
