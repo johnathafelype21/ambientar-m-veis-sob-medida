@@ -56,30 +56,95 @@ function Eyebrow({ children, light = false }: { children: ReactNode; light?: boo
 }
 
 function Presentation() {
-  const frame = useRef<HTMLIFrameElement>(null);
-  const section = useRef<HTMLElement>(null);
-
-  function updateProgress() {
-    if (!section.current || !frame.current) return;
-    const bounds = section.current.getBoundingClientRect();
-    const distance = section.current.offsetHeight - section.current.lastElementChild!.clientHeight;
-    const progress = Math.min(1, Math.max(0, -bounds.top / Math.max(1, distance)));
-    frame.current.contentWindow?.postMessage({ ambientarProgress: progress }, location.origin);
-  }
+  const root = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const logo = useRef<HTMLDivElement>(null);
+  const reveal = useRef<HTMLDivElement>(null);
+  const revealCopy = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
+    const section = root.current;
+    const panel = stage.current;
+    const rail = track.current;
+    if (!section || !panel || !rail) return;
+    let frame = 0;
+
+    const clamp = (n: number) => Math.max(0, Math.min(1, n));
+    const ease = (n: number) => { const x = clamp(n); return x * x * (3 - 2 * x); };
+    const paint = () => {
+      frame = 0;
+      const range = Math.max(1, section.offsetHeight - panel.clientHeight);
+      const progress = clamp(-section.getBoundingClientRect().top / range);
+
+      const logoFocus = ease(progress / .24);
+      const logoOut = ease((progress - .20) / .13);
+      const revealIn = ease((progress - .29) / .18);
+      const galleryIn = ease((progress - .48) / .16);
+      const revealOut = ease((progress - .47) / .13);
+
+      panel.style.setProperty("--intro-logo-scale", String(1 + .12 * logoFocus));
+      panel.style.setProperty("--intro-logo-opacity", String(1 - logoOut));
+      panel.style.setProperty("--intro-reveal-opacity", String(revealIn * (1 - revealOut)));
+      panel.style.setProperty("--intro-reveal-scale", String(1.08 - .08 * revealIn));
+      panel.style.setProperty("--intro-copy-opacity", String(ease((progress - .37) / .12) * (1 - revealOut)));
+      panel.style.setProperty("--intro-gallery-opacity", String(galleryIn));
+      panel.style.setProperty("--intro-light-opacity", String(progress > .19 && progress < .51 ? Math.sin(Math.PI * clamp((progress - .19) / .32)) * .85 : 0));
+      panel.style.setProperty("--intro-light-x", (clamp((progress - .19) / .32) * 180 - 90) + "%");
+
+      const maxTravel = Math.max(0, rail.scrollWidth - panel.clientWidth);
+      rail.style.transform = "translate3d(" + (-maxTravel * ease((progress - .51) / .49)) + "px,0,0)";
+    };
+
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(section);
+    resize.observe(panel);
+    resize.observe(rail);
+    window.addEventListener("scroll", schedule, { passive: true, capture: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    schedule();
     return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      resize.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule, true);
+      window.removeEventListener("resize", schedule);
     };
   }, []);
 
-  return <section ref={section} id="inicio" className="presentation" aria-label="Abertura da Ambientar Móveis sob Medida">
-    <div className="presentation-stage">
-      <iframe ref={frame} onLoad={updateProgress} tabIndex={-1} className="presentation-frame" title="Abertura visual da Ambientar Móveis sob Medida" src="/apresentacao.html" />
+  return <section ref={root} id="inicio" className="presentation" aria-label="Abertura da Ambientar Móveis sob Medida">
+    <div className="presentation-stage" ref={stage}>
+      <div className="presentation-grain" aria-hidden="true"/>
+      <div className="presentation-logo" ref={logo}>
+        <div className="presentation-lockup">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M3 40 21 7h6L9 40Zm24-27 18 27h-8L24 19Zm-9 17 13-7 3 5-20 10Z"/></svg>
+          <span><strong>ambientar</strong><small>MÓVEIS SOB MEDIDA</small></span>
+        </div>
+        <p>MARCENARIA PERSONALIZADA · GOIÂNIA E REGIÃO</p>
+      </div>
+      <div className="presentation-reveal" ref={reveal}>
+        <img src={photos.kitchen} alt="" fetchPriority="high"/>
+        <div className="presentation-reveal-shade"/>
+        <div className="presentation-reveal-copy" ref={revealCopy}>
+          <span>SEU ESPAÇO. SUA IDENTIDADE.</span>
+          <h1>Ambientes que<br/><em>fazem sentido.</em></h1>
+          <p>Móveis planejados sob medida, criados para valorizar cada detalhe da sua casa.</p>
+        </div>
+      </div>
+      <div className="presentation-gallery">
+        <div className="presentation-track" ref={track}>
+          <div className="presentation-gallery-heading">
+            <span>AMBIENTAR · SOB MEDIDA</span>
+            <h2>Um projeto.<br/><em>Novas possibilidades.</em></h2>
+            <p>Soluções personalizadas para cada ambiente da sua casa.</p>
+          </div>
+          {services.map((service) => <figure className="presentation-gallery-card" key={service.number}>
+            <img src={service.image} alt={service.alt} loading="eager"/>
+            <figcaption>{service.title}</figcaption>
+          </figure>)}
+        </div>
+      </div>
+      <div className="presentation-light" aria-hidden="true"/>
     </div>
   </section>;
 }
