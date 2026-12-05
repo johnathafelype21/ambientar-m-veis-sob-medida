@@ -689,13 +689,14 @@ img { display: block; max-width: 100%; }
 .site-header .brand {
   opacity: 0;
   visibility: hidden;
-  transform: translate3d(0,-8px,0);
-  transition: opacity .5s ease, transform .65s cubic-bezier(.22,.8,.2,1), visibility .5s;
+  transform: translate3d(0,-5px,0) scale(.97);
+  transition: opacity .32s ease, transform .38s cubic-bezier(.22,.8,.2,1), visibility .32s;
+  will-change: opacity, transform;
 }
 .site-header--brand-visible .brand {
   opacity: 1;
   visibility: visible;
-  transform: translate3d(0,0,0);
+  transform: translate3d(0,0,0) scale(1);
 }
 @media (max-width: 700px) {
   .presentation-lockup > span { align-items: center; }
