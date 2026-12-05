@@ -84,6 +84,7 @@ function Presentation() {
       const revealOut = ease((progress - .69) / .17);
 
       panel.style.setProperty("--intro-logo-scale", String(1 + .10 * logoFocus - .52 * logoOut));
+      panel.style.setProperty("--intro-logo-flight", String(logoOut));
       panel.style.setProperty("--intro-logo-opacity", String(1 - ease((progress - .40) / .10)));
       panel.style.setProperty("--intro-reveal-opacity", String(revealIn * (1 - revealOut)));
       panel.style.setProperty("--intro-reveal-scale", String(1.08 - .08 * revealIn));
@@ -158,7 +159,10 @@ function App() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 30);
-      setBrandVisible(window.scrollY > window.innerHeight * .44);
+      const intro = document.querySelector<HTMLElement>(".presentation");
+      const stage = intro?.querySelector<HTMLElement>(".presentation-stage");
+      const handoffPoint = intro && stage ? (intro.offsetHeight - stage.clientHeight) * .43 : window.innerHeight;
+      setBrandVisible(window.scrollY > handoffPoint);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
