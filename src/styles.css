@@ -473,14 +473,16 @@ img { display: block; max-width: 100%; }
   position: absolute;
   z-index: 3;
   inset: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(18px, 3vh, 30px);
+  text-align: center;
+  gap: clamp(22px, 3.8vh, 38px);
   color: #fff6e8;
   opacity: var(--intro-logo-opacity);
-  transform: scale(var(--intro-logo-scale));
+  transform: translate3d(0,-1.5vh,0) scale(var(--intro-logo-scale));
   transform-origin: center;
   will-change: opacity, transform;
   pointer-events: none;
@@ -636,7 +638,7 @@ img { display: block; max-width: 100%; }
   .presentation-stage { top: 78px; height: calc(100vh - 78px); height: calc(100svh - 78px); }
 }
 @media (max-width: 700px) {
-  .presentation { height: 400svh; }
+  .presentation { height: 550svh; }
   .presentation-stage { top: 72px; height: calc(100vh - 72px); height: calc(100svh - 72px); }
   .presentation-lockup { flex-direction: column; gap: 12px; }
   .presentation-lockup > svg { width: clamp(80px,23vw,112px); }
