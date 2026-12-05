@@ -1,99 +1,135 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26382e">
 <title>Ambientar · Móveis sob medida</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}body{background:#111114;color:white;font-family:Manrope,Arial,sans-serif}main{position:relative;height:100%;isolation:isolate}section{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:5vh 7vw 12vh;background:#111114;color:#f2f0ed;overflow:hidden}section[hidden]{display:none}h1,h2,p,figure{margin:0}h1,h2{font-size:clamp(2.8rem,6.6vw,8rem);line-height:.99;letter-spacing:-.075em;font-weight:500;text-wrap:balance}p{font-size:clamp(.88rem,1.25vw,1.25rem);line-height:1.5;max-width:32em}section.light{background:#f7f0e3;color:#17171a}.mark{width:min(32vw,44vh);height:auto;color:#f7d29f;display:block;overflow:visible}.opening .mark{width:min(24vw,30vh);filter:drop-shadow(0 0 18px #dea66c38)}.split{display:grid;grid-template-columns:1fr 1fr;gap:5vw}.copy,.split>.mark,.finish>*{position:relative;z-index:1}.copy p{margin-top:1.4rem}.split>.mark{justify-self:center;width:min(41vw,65vh)}.glow,.finish{background:#19291f}.glow:before,.finish:before,.wash{content:"";position:absolute;pointer-events:none;background:repeating-linear-gradient(92deg,transparent 0 1.3%,#bf955044 1.8%,transparent 2.9%),radial-gradient(ellipse,#b79664 0%,#89673e 22%,#475340 43%,transparent 69%);filter:blur(9px)}.glow:before{inset:-65% -40% -20% 25%;transform:skew(-10deg) translateX(var(--light-x,0%))}.wash{inset:-35%;z-index:3;opacity:var(--wash,0);transform:translateY(var(--wash-y,85%))}.gallery{display:block;padding:0}.track{height:100%;display:flex;align-items:center;width:max-content;gap:2vw;padding:0 7vw}.track header{width:min(50vw,530px);flex:none}.track figure{width:clamp(240px,37vw,750px);height:65%;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(130deg,#384842,#191c1c)}.track img{width:100%;height:100%;object-fit:cover}.track figcaption{position:absolute;inset:auto 0 0;padding:45px 20px 18px;background:linear-gradient(transparent,#000b);font-size:clamp(1rem,2vw,2rem)}.type,.palette,.applications{align-items:stretch;flex-direction:column;justify-content:center}.type h2,.palette h2,.applications h2{font-size:clamp(2.4rem,4.4vw,5rem)}.sample{font-size:clamp(4rem,13vw,14rem);letter-spacing:-.08em;line-height:1.05;margin:.12em 0}.weights,.cards{display:flex;align-items:center;gap:6vw}.weights b{color:#75502d;font-size:clamp(4rem,8vw,9rem);line-height:1}.weights p{max-width:24em}.swatches{display:flex;height:43%;margin-top:4vh;gap:4px}.swatches span{display:flex;align-items:end;padding:1em .6em;border-radius:7px;flex:1;min-width:0;overflow:hidden;font-size:clamp(.7rem,1.4vw,1rem)}.cards{margin-top:4vh;gap:1vw}.cards div{flex:1;min-width:0;height:32vh;display:grid;place-content:center;justify-items:center;color:white;background:#171719}.cards div:nth-child(2){background:#d4aa79;color:#121313}.cards div:nth-child(3){background:white;color:#242427}.cards .mark{width:min(11vw,16vh);color:inherit}.cards small{margin-top:1em}.finish{flex-direction:column;perspective:800px}.finish:before{inset:33% -6% -78%;opacity:var(--shine,1)}.finish .mark{width:min(26vw,30vh)}.finish h2{font-size:clamp(3rem,6vw,6rem)}nav{position:absolute;bottom:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:.5rem;padding:.8rem 5vw;background:#141416;color:white}button,a{font:inherit;color:inherit}button{border:0;background:#303033;border-radius:2rem;min-width:42px;height:40px;cursor:pointer}button:disabled{opacity:.35}.meter{height:2px;background:#535357;flex:1}.meter i{display:block;width:100%;height:100%;background:#f7d29f;transform-origin:left}nav a{font-size:.82rem;margin-left:.35rem;text-underline-offset:4px}.defs{position:absolute;width:0;height:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}@media(max-width:650px){section{padding:5vh 7vw 13vh}.split{grid-template-columns:1fr;align-content:center;gap:4vh}.split>.mark{width:min(58vw,32vh)}.opening .mark{width:46vw}.track header{width:70vw}.track figure{width:76vw;height:57%}.cards{gap:5px}.cards div{height:23vh}.cards small{font-size:.65rem}.swatches span{writing-mode:vertical-rl;align-items:center;justify-content:end}.finish .mark{width:50vw}nav{padding:.65rem 3vw}.glow:before{inset:5% -70% -30% 0}}
-nav[hidden]{display:none}.glow .copy{background:#19291fe8;padding:clamp(1rem,2vw,2rem);border-radius:4px}@media(prefers-reduced-motion:reduce){.wash{display:none}.finish .mark,.applications .cards,.type .sample{transform:none!important}}</style></head><body>
-<svg class="defs" aria-hidden="true"><symbol id="brand" viewBox="0 0 48 48"><path fill="currentColor" d="M3 40 21 7h6L9 40Zm24-27 18 27h-8L24 19Zm-9 17 13-7 3 5-20 10Z"/></symbol></svg>
+:root{color-scheme:dark;font-family:Manrope,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden}
+body{background:#26382e;color:#fff8ed}
+main{position:relative;width:100%;height:100%;overflow:hidden;isolation:isolate}
+section{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+section[hidden]{display:none}
+h1,h2,p,figure{margin:0}
+.opening{flex-direction:column;gap:clamp(18px,3vh,30px);background:radial-gradient(ellipse at 50% 42%,#52604a 0%,#344537 43%,#26382e 78%);color:#f8ecda}
+.opening:before{content:"";position:absolute;inset:0;opacity:.12;background:repeating-linear-gradient(115deg,transparent 0 34px,#d2b38a0c 35px,#d2b38a0c 36px)}
+.lockup{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,28px);transform:scale(var(--brand-scale,1));transform-origin:center;will-change:transform,opacity}
+.mark{width:clamp(78px,10vw,132px);height:auto;display:block;overflow:visible;filter:drop-shadow(0 8px 22px #1119)}
+.wordmark{display:flex;flex-direction:column;align-items:flex-start}
+.wordmark strong{font:600 clamp(58px,9vw,116px)/.8 "Cormorant Garamond",Georgia,serif;letter-spacing:-.065em;color:#fff6e8}
+.wordmark small{margin-top:13px;color:#e2c69f;font:700 clamp(9px,1vw,12px)/1.2 Manrope,sans-serif;letter-spacing:.28em}
+.tagline{position:relative;z-index:1;color:#e8d8c3;font:600 clamp(8px,.85vw,11px)/1.5 Manrope,sans-serif;letter-spacing:.2em;text-align:center}
+.reveal{justify-content:flex-start;padding:0 7vw;background:#27382e}
+.reveal-photo,.reveal-shade{position:absolute;inset:0;width:100%;height:100%}
+.reveal-photo{object-fit:cover;object-position:center 52%;transform:scale(var(--reveal-scale,1.08));will-change:transform}
+.reveal-shade{background:linear-gradient(90deg,#18241edb 0%,#18241e9c 48%,#18241e15 100%),linear-gradient(0deg,#18241e66,transparent 55%)}
+.reveal-copy{position:relative;z-index:2;max-width:720px;opacity:var(--reveal-copy,0);transform:translateY(18px);transition:none}
+.reveal-copy span{color:#e8cda6;font-size:10px;font-weight:700;letter-spacing:.2em}
+.reveal-copy h2{margin:17px 0;color:#fff8ed;font:500 clamp(58px,8vw,108px)/.9 "Cormorant Garamond",Georgia,serif;letter-spacing:-.055em}
+.reveal-copy h2 em{color:#e7c89c;font-weight:400}
+.reveal-copy p{max-width:440px;color:#fff5e9;font-size:clamp(14px,1.3vw,18px);line-height:1.7}
+.light-sweep{position:absolute;z-index:4;inset:-35% -25%;pointer-events:none;opacity:var(--sweep-opacity,0);transform:translateX(var(--sweep-x,-70%));background:linear-gradient(105deg,transparent 39%,#e9c99b12 45%,#fff0ccbb 50%,#d3a56b40 54%,transparent 62%);filter:blur(9px);mix-blend-mode:screen;will-change:transform,opacity}
+.gallery{display:block;background:#eee7da;color:#2d382e}
+.gallery-track{height:100%;width:max-content;display:flex;align-items:center;gap:clamp(14px,2vw,28px);padding:0 6vw;will-change:transform}
+.gallery-heading{width:clamp(230px,30vw,470px);flex:none;padding-right:2vw}
+.gallery-heading span{color:#876343;font-size:10px;font-weight:700;letter-spacing:.18em}
+.gallery-heading h2{margin-top:15px;font:500 clamp(48px,6vw,82px)/.94 "Cormorant Garamond",Georgia,serif;letter-spacing:-.05em}
+.gallery-heading h2 em{color:#9a704c;font-weight:400}
+.gallery-heading p{max-width:300px;margin-top:18px;color:#5d6258;font-size:14px;line-height:1.65}
+.gallery-card{position:relative;flex:none;width:clamp(260px,38vw,620px);height:68%;overflow:hidden;background:#d6c8b4}
+.gallery-card img{width:100%;height:100%;object-fit:cover}
+.gallery-card figcaption{position:absolute;inset:auto 0 0;padding:54px 22px 20px;background:linear-gradient(transparent,#161d18b8);color:#fff8ed;font:500 clamp(22px,2.6vw,36px)/1.1 "Cormorant Garamond",Georgia,serif}
+.gallery-card:after{content:"";position:absolute;inset:0;border:1px solid #fff3;pointer-events:none}
+@media(max-width:650px){
+ .opening{gap:20px}
+ .lockup{flex-direction:column;gap:12px}
+ .mark{width:clamp(80px,23vw,112px)}
+ .wordmark{align-items:center}
+ .wordmark strong{font-size:clamp(58px,15vw,84px)}
+ .wordmark small{margin-top:10px;font-size:8px;letter-spacing:.24em}
+ .tagline{max-width:260px;font-size:7px;line-height:1.8;letter-spacing:.16em}
+ .reveal{align-items:flex-end;padding:0 7vw 13vh}
+ .reveal-photo{object-position:58% center}
+ .reveal-shade{background:linear-gradient(0deg,#18241ee8 0%,#18241e88 48%,#18241e15 100%)}
+ .reveal-copy h2{font-size:clamp(54px,13vw,76px)}
+ .reveal-copy p{font-size:14px}
+ .gallery-track{gap:14px;padding:0 7vw}
+ .gallery-heading{width:70vw}
+ .gallery-heading h2{font-size:58px}
+ .gallery-card{width:78vw;height:58%}
+}
+@media(prefers-reduced-motion:reduce){.mark,.reveal-photo,.gallery-track{will-change:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="brand" viewBox="0 0 48 48"><path fill="currentColor" d="M3 40 21 7h6L9 40Zm24-27 18 27h-8L24 19Zm-9 17 13-7 3 5-20 10Z"/></symbol></svg>
 <main aria-label="Apresentação da Ambientar">
-<section class="opening"><h1 class="sr">Ambientar Móveis sob Medida em Goiânia</h1><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg></section>
-<section class="split glow" hidden><div class="copy"><h2>Seu espaço,<br>sob medida.</h2><p>Marcenaria personalizada em Goiânia e região.</p></div><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg></section>
-<section class="split light" hidden><div class="copy"><h2>Cada medida tem um motivo.</h2><p>Da profundidade do armário à altura da bancada, o projeto começa com a sua rotina.</p></div><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg></section>
-<section class="gallery" hidden><div class="track"><header><h2>Ambientes<br>planejados.</h2></header><figure><img src="https://images.unsplash.com/photo-1764526624453-db32c24eca55?auto=format&fit=crop&w=1100&q=86" alt=""><figcaption>Cozinhas planejadas</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1791140842017-ff731195de5c?auto=format&fit=crop&w=1100&q=86" alt=""><figcaption>Quartos e closets</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1763485957127-5645e9348426?auto=format&fit=crop&w=1100&q=86" alt=""><figcaption>Banheiros e lavabos</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1759735218086-67f9f853ab8b?auto=format&fit=crop&w=1600&q=88" alt=""><figcaption>Salas e painéis</figcaption></figure></div></section>
-<section class="type light" hidden><h2>O desenho da Ambientar</h2><div class="sample">Ambientar</div><div class="weights"><b>Aa</b><p>Linhas leves, volumes precisos e espaço para o que faz parte da sua casa.</p></div></section>
-<section class="palette" hidden><h2>Uma paleta para<br>o seu espaço.</h2><div class="swatches"><span style="background:#202021">Grafite</span><span style="background:#ae8565;color:#141416">Madeira</span><span style="background:#e5daca;color:#141416">Areia</span><span style="background:#ebebeb;color:#141416">Gelo</span></div></section>
-<section class="applications light" hidden><h2>Uma assinatura,<br>várias leituras.</h2><div class="cards"><div><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg><small>Ambientar</small></div><div><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg></div><div><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg><small>Sob medida</small></div></div></section>
-<section class="finish" hidden><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg><h2>Ambientar</h2><p>Móveis sob medida · Goiânia</p></section>
-<div class="wash" aria-hidden="true"></div>
-<nav aria-label="Controles da apresentação"><button id="prev" aria-label="Cena anterior">←</button><button id="play" aria-label="Pausar">Ⅱ</button><button id="next" aria-label="Próxima cena">→</button><span class="meter" aria-hidden="true"><i></i></span><a href="https://wa.me/5562994596143?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Ambientar%20M%C3%B3veis%20sob%20Medida%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20gratuito%20para%20meu%20projeto." target="_blank" rel="noreferrer">Orçamento ↗</a></nav>
-</main><script>
-const scenes = Array.from(document.querySelectorAll('main > section'));
-const starts = [0,2.35,5.97,11.95,16.9,22.4,25.95,28.45];
-const end = 32.15;
-const main = document.querySelector('main');
-const track = document.querySelector('.track');
-const play = document.querySelector('#play');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let time = 0, active = -1, running = parent === window && !reduced.matches, last = null, frame = 0, visible = true;
-const clamp = value => Math.min(1,Math.max(0,value));
-const ease = value => {const x=clamp(value);return x*x*(3-2*x)};
-function draw(){
-  const scene = starts.reduce((current,start,index)=>time >= start ? index : current,0);
-  if(scene !== active){
-    scenes.forEach((element,index)=>element.hidden=index!==scene);
-    active=scene;
-  }
-  const current = scenes[scene];
-  const local = time-starts[scene];
-  const progress = clamp(local/((starts[scene+1]??end)-starts[scene]));
-  const mark = current.querySelector('.mark');
-  if(scene===0) mark.style.opacity=String(.9+.1*ease(local/1.05));
-  if(scene===1) current.style.setProperty('--light-x', (10-20*progress)+'%');
-  if(scene===2) mark.style.color='color-mix(in srgb,#344838 '+(100*(1-ease((local-3.15)/.58)))+'%,#85542d)';
-  if(scene===3) track.style.transform='translateX('+(-ease(progress)*(track.scrollWidth-main.clientWidth))+'px)';
-  if(scene===4){
-    const weight=200+Math.round(600*ease((local-1.3)/3));
-    current.querySelector('.weights b').style.fontWeight=String(weight);
-    current.querySelector('.sample').style.transform='translateY('+(-12*progress)+'%)';
-  }
-  if(scene===5) current.querySelectorAll('.swatches span').forEach((bar,i)=>bar.style.flexGrow=String(1+2*Math.max(0,1-Math.abs(progress*4-i))));
-  if(scene===6) current.querySelector('.cards').style.transform='translateY('+(18*(1-ease(local/.75)))+'%)';
-  if(scene===7){
-    const fade=ease((local-2.55)/.74);
-    mark.style.transform='rotateY('+(progress*360)+'deg)';
-    mark.style.opacity=String(1-.1*fade);
-    current.style.setProperty('--shine',String(1-fade));
-    current.querySelectorAll('h2,p').forEach(el=>el.style.opacity=String(1-.08*fade));
-  }
-  let wash=0, position=0;
-  for(const cut of [2.35,5.97,11.95,28.45]){
-    const phase=(time-cut+.43)/.86;
-    if(phase>=0 && phase<=1){wash=Math.sin(Math.PI*phase)*.34;position=83-166*phase;}
-  }
-  main.style.setProperty('--wash',String(wash));
-  main.style.setProperty('--wash-y',position+'%');
-  document.querySelector('.meter i').style.transform='scaleX('+time/end+')';
-  document.querySelector('#prev').disabled=scene===0;
-  document.querySelector('#next').disabled=scene===scenes.length-1;
-  play.textContent=running?'Ⅱ':time>=end?'↻':'▶';
-  play.setAttribute('aria-label',running?'Pausar':time>=end?'Rever apresentação':'Reproduzir');
-}
-function tick(now){
-  if(last!==null)time=Math.min(end,time+(now-last)/1000);
-  last=now;
-  if(time>=end)running=false;
-  draw();
-  if(running)frame=requestAnimationFrame(tick);
-}
-function sync(){
-  cancelAnimationFrame(frame); last=null;draw();
-  if(running && visible && !document.hidden)frame=requestAnimationFrame(tick);
-}
-play.onclick=()=>{if(time>=end)time=0;running=!running;sync()};
-function jump(offset){time=starts[Math.max(0,Math.min(starts.length-1,active+offset))];running=false;sync()}
-document.querySelector('#prev').onclick=()=>jump(-1);
-document.querySelector('#next').onclick=()=>jump(1);
-reduced.addEventListener('change',()=>{if(reduced.matches){running=false;sync()}});
-document.addEventListener('visibilitychange',sync);
-window.addEventListener('resize',draw);
-if(parent !== window){
-  document.querySelector('nav').hidden=true;
-  window.addEventListener('message',event=>{
-    if(event.source!==parent || event.origin!==location.origin || !Number.isFinite(event.data?.ambientarProgress))return;
-    time=end*clamp(event.data.ambientarProgress);
-    draw();
-  });
-}
-sync();
-</script></body></html>
+<section class="opening">
+ <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Ambientar Móveis Sob Medida</h1>
+ <div class="lockup"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#brand"/></svg><div class="wordmark"><strong>ambientar</strong><small>MÓVEIS SOB MEDIDA</small></div></div>
+ <p class="tagline">MARCENARIA PERSONALIZADA · GOIÂNIA E REGIÃO</p>
+</section>
+<section class="reveal" hidden>
+ <img class="reveal-photo" src="https://images.unsplash.com/photo-1764526624453-db32c24eca55?auto=format&fit=crop&w=1800&q=88" alt="">
+ <div class="reveal-shade"></div>
+ <div class="reveal-copy"><span>SEU ESPAÇO. SUA IDENTIDADE.</span><h2>Ambientes que<br><em>fazem sentido.</em></h2><p>Móveis planejados sob medida, criados para valorizar cada detalhe da sua casa.</p></div>
+</section>
+<section class="gallery" hidden>
+ <div class="gallery-track">
+  <header class="gallery-heading"><span>AMBIENTAR · SOB MEDIDA</span><h2>Um projeto.<br><em>Novas possibilidades.</em></h2><p>Cozinhas, quartos, banheiros e salas pensados para acompanhar sua rotina.</p></header>
+  <figure class="gallery-card"><img src="https://images.unsplash.com/photo-1764526624453-db32c24eca55?auto=format&fit=crop&w=1200&q=88" alt="Cozinha planejada com armários sob medida"><figcaption>Cozinhas planejadas</figcaption></figure>
+  <figure class="gallery-card"><img src="https://images.unsplash.com/photo-1791140842017-ff731195de5c?auto=format&fit=crop&w=1200&q=88" alt="Quarto com closet planejado"><figcaption>Quartos & closets</figcaption></figure>
+  <figure class="gallery-card"><img src="https://images.unsplash.com/photo-1763485957127-5645e9348426?auto=format&fit=crop&w=1200&q=88" alt="Banheiro com gabinete planejado"><figcaption>Banheiros & lavabos</figcaption></figure>
+  <figure class="gallery-card"><img src="https://images.unsplash.com/photo-1759735218086-67f9f853ab8b?auto=format&fit=crop&w=1400&q=88" alt="Sala com painel e marcenaria sob medida"><figcaption>Salas & painéis</figcaption></figure>
+ </div>
+</section>
+<div class="light-sweep" aria-hidden="true"></div>
+</main>
+<script>
+(() => {
+ const scenes=[...document.querySelectorAll('main > section')];
+ const main=document.querySelector('main');
+ const logo=document.querySelector('.lockup');
+ const reveal=document.querySelector('.reveal');
+ const revealPhoto=document.querySelector('.reveal-photo');
+ const revealCopy=document.querySelector('.reveal-copy');
+ const gallery=document.querySelector('.gallery');
+ const track=document.querySelector('.gallery-track');
+ const sweep=document.querySelector('.light-sweep');
+ const clamp=v=>Math.max(0,Math.min(1,v));
+ const ease=v=>{const x=clamp(v);return x*x*(3-2*x)};
+ let progress=0,active=-1;
+ function draw(){
+   const logoPhase=ease(progress/.26);
+   const revealPhase=ease((progress-.26)/.17);
+   const galleryPhase=ease((progress-.43)/.57);
+   const scene=progress<.26?0:progress<.43?1:2;
+   if(scene!==active){scenes.forEach((el,i)=>el.hidden=i!==scene);active=scene;}
+   logo.style.transform='scale('+(1+.14*logoPhase)+')';
+   logo.style.opacity=String(1-ease((progress-.18)/.09));
+   reveal.style.setProperty('--reveal-copy',String(revealPhase));
+   revealPhoto.style.setProperty('--reveal-scale',String(1.08-.08*revealPhase));
+   const sweepPhase=clamp((progress-.24)/.2);
+   sweep.style.setProperty('--sweep-opacity',String(progress>.24&&progress<.46?Math.sin(sweepPhase*Math.PI)*.95:0));
+   sweep.style.setProperty('--sweep-x',(sweepPhase*180-90)+'%');
+   const maxTravel=Math.max(0,track.scrollWidth-main.clientWidth);
+   track.style.transform='translate3d('+(-maxTravel*galleryPhase)+'px,0,0)';
+ }
+ function onMessage(event){
+   if(event.source!==parent||event.origin!==location.origin||!Number.isFinite(event.data?.ambientarProgress))return;
+   progress=clamp(event.data.ambientarProgress);
+   draw();
+ }
+ window.addEventListener('message',onMessage);
+ window.addEventListener('resize',draw);
+ draw();
+})();
+</script>
+</body>
+</html>
