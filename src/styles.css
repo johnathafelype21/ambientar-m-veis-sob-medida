@@ -706,14 +706,14 @@ img { display: block; max-width: 100%; }
 }
 
 
-/* Ritmo equilibrado: introdução mais objetiva e galeria com mais tempo de leitura. */
+/* Ritmo cinematográfico equilibrado: mais tempo para o ambiente e leitura do texto. */
 .presentation {
-  height: 760vh !important;
-  height: 760svh !important;
+  height: 1000vh !important;
+  height: 1000svh !important;
 }
 @media (max-width: 700px) {
   .presentation {
-    height: 760vh !important;
-    height: 760svh !important;
+    height: 1000vh !important;
+    height: 1000svh !important;
   }
 }
