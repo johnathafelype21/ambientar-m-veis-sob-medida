@@ -69,13 +69,28 @@ function Presentation() {
     const rail = track.current;
     if (!section || !panel || !rail) return;
     let frame = 0;
+    let visualProgress = 0;
+    let lastFrame = 0;
+    let initialized = false;
 
     const clamp = (n: number) => Math.max(0, Math.min(1, n));
     const ease = (n: number) => { const x = clamp(n); return x * x * (3 - 2 * x); };
-    const paint = () => {
+    const paint = (now: number) => {
       frame = 0;
       const range = Math.max(1, section.offsetHeight - panel.clientHeight);
-      const progress = clamp(-section.getBoundingClientRect().top / range);
+      const targetProgress = clamp(-section.getBoundingClientRect().top / range);
+      if (!initialized) {
+        visualProgress = targetProgress;
+        initialized = true;
+      }
+      const elapsed = lastFrame ? Math.min(64, now - lastFrame) : 16;
+      lastFrame = now;
+      const follow = 1 - Math.exp(-elapsed / 520);
+      visualProgress += (targetProgress - visualProgress) * follow;
+      if (Math.abs(targetProgress - visualProgress) < 0.00008) {
+        visualProgress = targetProgress;
+      }
+      const progress = visualProgress;
 
       const logoFocus = ease(progress / .38);
       const logoOut = ease((progress - .32) / .18);
@@ -95,6 +110,12 @@ function Presentation() {
 
       const maxTravel = Math.max(0, rail.scrollWidth - panel.clientWidth);
       rail.style.transform = "translate3d(" + (-maxTravel * ease((progress - .79) / .21)) + "px,0,0)";
+
+      if (Math.abs(targetProgress - visualProgress) >= 0.00008) {
+        frame = requestAnimationFrame(paint);
+      } else {
+        lastFrame = 0;
+      }
     };
 
     const schedule = () => { if (!frame) frame = requestAnimationFrame(paint); };
