@@ -85,31 +85,31 @@ function Presentation() {
       }
       const elapsed = lastFrame ? Math.min(64, now - lastFrame) : 16;
       lastFrame = now;
-      const follow = 1 - Math.exp(-elapsed / 240);
+      const follow = 1 - Math.exp(-elapsed / 280);
       visualProgress += (targetProgress - visualProgress) * follow;
       if (Math.abs(targetProgress - visualProgress) < 0.00008) {
         visualProgress = targetProgress;
       }
       const progress = visualProgress;
 
-      const logoFocus = ease(progress / .18);
-      const logoOut = ease((progress - .14) / .16);
-      const revealIn = ease((progress - .23) / .22);
-      const galleryIn = ease((progress - .43) / .12);
-      const revealOut = ease((progress - .40) / .13);
+      const logoFocus = ease(progress / .10);
+      const logoOut = ease((progress - .10) / .12);
+      const revealIn = ease((progress - .18) / .16);
+      const galleryIn = ease((progress - .64) / .10);
+      const revealOut = ease((progress - .55) / .12);
 
       panel.style.setProperty("--intro-logo-scale", String(1 + .10 * logoFocus - .52 * logoOut));
       panel.style.setProperty("--intro-logo-flight", String(logoOut));
-      panel.style.setProperty("--intro-logo-opacity", String(1 - ease((progress - .25) / .08)));
+      panel.style.setProperty("--intro-logo-opacity", String(1 - ease((progress - .20) / .07)));
       panel.style.setProperty("--intro-reveal-opacity", String(revealIn * (1 - revealOut)));
       panel.style.setProperty("--intro-reveal-scale", String(1.08 - .08 * revealIn));
-      panel.style.setProperty("--intro-copy-opacity", String(ease((progress - .29) / .16) * (1 - revealOut)));
+      panel.style.setProperty("--intro-copy-opacity", String(ease((progress - .25) / .14) * (1 - revealOut)));
       panel.style.setProperty("--intro-gallery-opacity", String(galleryIn));
-      panel.style.setProperty("--intro-light-opacity", String(progress > .15 && progress < .43 ? Math.sin(Math.PI * clamp((progress - .15) / .28)) * .72 : 0));
-      panel.style.setProperty("--intro-light-x", (clamp((progress - .15) / .28) * 180 - 90) + "%");
+      panel.style.setProperty("--intro-light-opacity", String(progress > .16 && progress < .42 ? Math.sin(Math.PI * clamp((progress - .16) / .26)) * .68 : 0));
+      panel.style.setProperty("--intro-light-x", (clamp((progress - .16) / .26) * 180 - 90) + "%");
 
       const maxTravel = Math.max(0, rail.scrollWidth - panel.clientWidth);
-      rail.style.transform = "translate3d(" + (-maxTravel * ease((progress - .43) / .57)) + "px,0,0)";
+      rail.style.transform = "translate3d(" + (-maxTravel * ease((progress - .66) / .34)) + "px,0,0)";
 
       if (Math.abs(targetProgress - visualProgress) >= 0.00008) {
         frame = requestAnimationFrame(paint);
