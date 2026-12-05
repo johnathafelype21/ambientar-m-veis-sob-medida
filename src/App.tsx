@@ -193,6 +193,17 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const section = document.querySelector<HTMLElement>(".process-section");
+    if (!section) return;
+    section.classList.add("process-motion-ready");
+    const observer = new IntersectionObserver(([entry]) => {
+      section.classList.toggle("process-is-visible", entry.isIntersecting);
+    }, { threshold: 0.22, rootMargin: "0px 0px -8% 0px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     document.body.classList.toggle("menu-is-open", menuOpen);
     const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
     window.addEventListener("keydown", onKeyDown);
