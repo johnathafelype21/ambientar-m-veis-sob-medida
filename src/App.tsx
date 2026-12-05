@@ -161,7 +161,7 @@ function App() {
       setScrolled(window.scrollY > 30);
       const intro = document.querySelector<HTMLElement>(".presentation");
       const stage = intro?.querySelector<HTMLElement>(".presentation-stage");
-      const handoffPoint = intro && stage ? (intro.offsetHeight - stage.clientHeight) * .43 : window.innerHeight;
+      const handoffPoint = intro && stage ? (intro.offsetHeight - stage.clientHeight) * .505 : window.innerHeight;
       setBrandVisible(window.scrollY > handoffPoint);
     };
     onScroll();
