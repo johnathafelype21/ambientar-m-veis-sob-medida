@@ -55,44 +55,72 @@ function Eyebrow({ children, light = false }: { children: ReactNode; light?: boo
   return <p className={"eyebrow" + (light ? " eyebrow--light" : "")}>{children}</p>;
 }
 
-function Presentation() {
-  const frame = useRef<HTMLIFrameElement>(null);
-  const section = useRef<HTMLElement>(null);
-  const meter = useRef<HTMLInputElement>(null);
+const openingScenes = [
+  {
+    room: "Cozinhas planejadas",
+    title: "Uma cozinha que acompanha sua rotina.",
+    description: "Bancada livre para preparar, gavetas junto ao fogão e armários até o teto. Projetamos cada peça para o seu espaço em Goiânia e região.",
+    image: photos.kitchen,
+    offer: "Cozinhas a partir de R$ 9.990 · até 12x no cartão",
+  },
+  {
+    room: "Quartos e closets",
+    title: "Abra o armário e encontre o que procura.",
+    description: "Cabideiros na altura certa, gavetas para os acessórios e espaço para as malas. A divisão começa com o que você precisa guardar.",
+    image: photos.closet,
+  },
+  {
+    room: "Salas e painéis",
+    title: "Mais espaço para receber em casa.",
+    description: "Um painel que esconde os fios e um rack na medida do sofá deixam a passagem livre. Conte como você quer usar a sua sala.",
+    image: photos.living,
+  },
+];
 
-  function updateProgress() {
-    if (!section.current || !frame.current || !meter.current) return;
-    const bounds = section.current.getBoundingClientRect();
-    const distance = section.current.offsetHeight - section.current.lastElementChild!.clientHeight;
-    const progress = Math.min(1, Math.max(0, -bounds.top / Math.max(1, distance)));
-    meter.current.value = String(progress * 100);
-    frame.current.contentWindow?.postMessage({ ambientarProgress: progress }, location.origin);
-  }
+function Presentation() {
+  const section = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress);
+    const cards = Array.from(section.current!.querySelectorAll<HTMLElement>(".opening-scene"));
+    let frame = 0;
+    function paint() {
+      frame = 0;
+      for (const card of cards) {
+        const bounds = card.getBoundingClientRect();
+        const travel = Math.max(-1, Math.min(1, bounds.top / bounds.height));
+        card.style.setProperty("--travel", String(travel));
+      }
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(paint);
+    }
+    paint();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
-  return <section ref={section} id="inicio" className="presentation" aria-label="Ambientar Móveis sob Medida">
-    <h1 className="presentation-title">Ambientar Móveis sob Medida em Goiânia</h1>
-    <div className="presentation-stage">
-      <iframe ref={frame} onLoad={updateProgress} tabIndex={-1} className="presentation-frame" title="Apresentação animada da Ambientar" src="/apresentacao.html" />
-      <div className="presentation-controls">
-        <label htmlFor="presentation-position">Role para explorar ↓</label>
-        <input ref={meter} id="presentation-position" aria-label="Posição na apresentação" type="range" min="0" max="100" step="0.1" defaultValue="0" onChange={event => {
-          const element = section.current!;
-          const distance = element.offsetHeight - element.lastElementChild!.clientHeight;
-          window.scrollTo({ top: scrollY + element.getBoundingClientRect().top + distance * Number(event.target.value) / 100, behavior: "instant" });
-        }} />
-        <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">Orçamento ↗</a>
-      </div>
-    </div>
+  return <section ref={section} id="inicio" aria-label="Móveis sob medida em Goiânia">
+    {openingScenes.map((scene, index) => {
+      const Heading = index === 0 ? "h1" : "h2";
+      return <article className="opening-scene" key={scene.room}>
+        <img className="opening-photo" src={scene.image} alt="" fetchPriority={index === 0 ? "high" : "auto"} />
+        <div className="opening-copy">
+          <p className="opening-room">{scene.room}</p>
+          <Heading>{scene.title}</Heading>
+          <p>{scene.description}</p>
+          {scene.offer && <strong>{scene.offer}</strong>}
+          <div className="opening-actions">
+            <a className="button button--sand" href={WHATSAPP_URL} target="_blank" rel="noreferrer">Pedir orçamento gratuito <ArrowUpRight size={17}/></a>
+            <a href="#ambientes">Ver ambientes ↓</a>
+          </div>
+        </div>
+      </article>;
+    })}
   </section>;
 }
 
