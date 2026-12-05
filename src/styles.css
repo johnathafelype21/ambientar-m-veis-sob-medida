@@ -704,3 +704,16 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .site-header .brand { transition: none; }
 }
+
+
+/* Ritmo de leitura: muito mais percurso de scroll por cena, com transições graduais. */
+.presentation {
+  height: 1400vh !important;
+  height: 1400svh !important;
+}
+@media (max-width: 700px) {
+  .presentation {
+    height: 1200vh !important;
+    height: 1200svh !important;
+  }
+}
